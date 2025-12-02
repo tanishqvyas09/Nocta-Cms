@@ -1,5 +1,6 @@
 // pages/index.js
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import { Plus, Search, Edit2, Trash2, ChevronRight, ChevronDown, Database, Save, RefreshCw, Home as HomeIcon, Settings, Users, FileText, LayoutDashboard, Menu, LogOut, X } from 'lucide-react';
 
 // ---- SCHEMA START (your JSON schema embedded) ----
 const SCHEMA = [
@@ -150,1069 +151,471 @@ const SCHEMA = [
       { "column": "category_id", "type": "character varying", "nullable": "NO" },
       { "column": "icon_name", "type": "character varying", "nullable": "NO" }
     ]
-  },
-  {
-    "table": "partnership_categories_translations",
-    "columns": [
-      { "column": "category_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "content_heading", "type": "text", "nullable": "NO" },
-      { "column": "content_description", "type": "text", "nullable": "NO" },
-      { "column": "benefit_1", "type": "text", "nullable": "NO" },
-      { "column": "benefit_2", "type": "text", "nullable": "NO" },
-      { "column": "benefit_3", "type": "text", "nullable": "NO" },
-      { "column": "benefit_4", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "category_title", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "partnership_section",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "partnership_section_translations",
-    "columns": [
-      { "column": "section_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "subtitle", "type": "text", "nullable": "NO" },
-      { "column": "heading_highlight", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "heading_line1", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "stats_and_brands_section",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "stats_and_brands_section_translations",
-    "columns": [
-      { "column": "section_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "brands_heading_line1", "type": "text", "nullable": "NO" },
-      { "column": "brands_heading_highlight", "type": "text", "nullable": "NO" },
-      { "column": "stats_subtitle", "type": "text", "nullable": "NO" },
-      { "column": "stats_heading_line1", "type": "text", "nullable": "NO" },
-      { "column": "stats_heading_highlight", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "brands_subtitle", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "stats",
-    "columns": [
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "stat_number", "type": "character varying", "nullable": "NO" },
-      { "column": "suffix", "type": "character varying", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "stats_translations",
-    "columns": [
-      { "column": "stat_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "label", "type": "text", "nullable": "NO" },
-      { "column": "sublabel", "type": "text", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "brands",
-    "columns": [
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "brand_name", "type": "character varying", "nullable": "NO" },
-      { "column": "logo_url", "type": "text", "nullable": "NO" },
-      { "column": "logo_type", "type": "character varying", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "trust_section",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "trust_section_translations",
-    "columns": [
-      { "column": "section_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "subtitle", "type": "text", "nullable": "NO" },
-      { "column": "heading_highlight", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "heading_line1", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "trust_cards",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "card_key", "type": "character varying", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "trust_cards_translations",
-    "columns": [
-      { "column": "card_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "label", "type": "text", "nullable": "NO" },
-      { "column": "description", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "title", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "testimonials_section",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "testimonials_section_translations",
-    "columns": [
-      { "column": "section_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "heading_line1", "type": "text", "nullable": "NO" },
-      { "column": "heading_highlight", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "testimonials",
-    "columns": [
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "person_name", "type": "character varying", "nullable": "NO" },
-      { "column": "avatar_url", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "testimonials_translations",
-    "columns": [
-      { "column": "testimonial_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "role", "type": "text", "nullable": "NO" },
-      { "column": "testimonial_text", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies_tags",
-    "columns": [
-      { "column": "case_study_id", "type": "uuid", "nullable": "NO" },
-      { "column": "tag_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "case_studies_highlights",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "case_study_id", "type": "uuid", "nullable": "YES" },
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "case_studies_highlights_translations",
-    "columns": [
-      { "column": "highlight_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "highlight_text", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies_section",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "case_studies_section_translations",
-    "columns": [
-      { "column": "section_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "heading_line1", "type": "text", "nullable": "NO" },
-      { "column": "heading_highlight", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies_filters",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "filter_key", "type": "character varying", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies_filters_translations",
-    "columns": [
-      { "column": "filter_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "filter_name", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies",
-    "columns": [
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "case_study_key", "type": "character varying", "nullable": "NO" },
-      { "column": "category", "type": "character varying", "nullable": "NO" },
-      { "column": "image_url", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies_translations",
-    "columns": [
-      { "column": "case_study_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "outcome", "type": "text", "nullable": "NO" },
-      { "column": "summary", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "title", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies_tags_master",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "tag_key", "type": "character varying", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "case_studies_tags_translations",
-    "columns": [
-      { "column": "tag_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "tag_name", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "partnerships_partner_types_translations",
-    "columns": [
-      { "column": "partner_type_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "title", "type": "text", "nullable": "NO" },
-      { "column": "description", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "partnerships_why_tabs",
-    "columns": [
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "tab_key", "type": "character varying", "nullable": "NO" },
-      { "column": "image_url", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "partnerships_why_tabs_translations",
-    "columns": [
-      { "column": "tab_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "description", "type": "text", "nullable": "NO" },
-      { "column": "header", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "title", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "partnerships_form_submissions",
-    "columns": [
-      { "column": "submitted_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "processed_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "company", "type": "character varying", "nullable": "NO" },
-      { "column": "message", "type": "text", "nullable": "NO" },
-      { "column": "status", "type": "character varying", "nullable": "YES" },
-      { "column": "notes", "type": "text", "nullable": "YES" },
-      { "column": "name", "type": "character varying", "nullable": "NO" },
-      { "column": "email", "type": "character varying", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "partnerships_page_section",
-    "columns": [
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" }
-    ]
-  },
-  {
-    "table": "partnerships_page_translations",
-    "columns": [
-      { "column": "section_id", "type": "uuid", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "hero_subtitle", "type": "text", "nullable": "NO" },
-      { "column": "hero_card_label", "type": "text", "nullable": "NO" },
-      { "column": "hero_card_heading_line1", "type": "text", "nullable": "NO" },
-      { "column": "hero_card_heading_line2", "type": "text", "nullable": "NO" },
-      { "column": "hero_card_description", "type": "text", "nullable": "NO" },
-      { "column": "hero_button_text", "type": "text", "nullable": "NO" },
-      { "column": "partner_types_heading", "type": "text", "nullable": "NO" },
-      { "column": "partner_types_subtitle", "type": "text", "nullable": "NO" },
-      { "column": "why_partner_heading", "type": "text", "nullable": "NO" },
-      { "column": "why_partner_subtitle", "type": "text", "nullable": "NO" },
-      { "column": "form_heading_line1", "type": "text", "nullable": "NO" },
-      { "column": "form_heading_line2", "type": "text", "nullable": "NO" },
-      { "column": "form_description", "type": "text", "nullable": "NO" },
-      { "column": "form_email_label", "type": "text", "nullable": "NO" },
-      { "column": "contact_email", "type": "text", "nullable": "NO" },
-      { "column": "form_button_text", "type": "text", "nullable": "NO" },
-      { "column": "language_code", "type": "character varying", "nullable": "NO" },
-      { "column": "hero_heading", "type": "text", "nullable": "NO" }
-    ]
-  },
-  {
-    "table": "partnerships_partner_types",
-    "columns": [
-      { "column": "display_order", "type": "integer", "nullable": "NO" },
-      { "column": "created_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "updated_at", "type": "timestamp with time zone", "nullable": "YES" },
-      { "column": "id", "type": "uuid", "nullable": "NO" },
-      { "column": "is_active", "type": "boolean", "nullable": "YES" },
-      { "column": "type_key", "type": "character varying", "nullable": "NO" },
-      { "column": "icon_name", "type": "character varying", "nullable": "NO" }
-    ]
   }
 ];
 // ---- SCHEMA END ----
 
-function getTableSchema(tableName) {
-  const item = SCHEMA.find(s => s.table === tableName);
-  return item ? item.columns : [];
-}
-
-function defaultValueForType(col) {
-  const t = col.type.toLowerCase();
-  if (t.includes('boolean')) return false;
-  if (t.includes('int') || t.includes('numeric')) return 0;
-  if (t.includes('timestamp') || t.includes('date')) return new Date().toISOString();
-  return '';
-}
-
-export default function Admin() {
+export default function Home() {
+  // Data states
   const [tables, setTables] = useState([]);
   const [allTablesFromDB, setAllTablesFromDB] = useState([]);
-  const [table, setTable] = useState('');
-  const [rows, setRows] = useState([]);
+  const [selectedTable, setSelectedTable] = useState(null);
+  const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [loadingTables, setLoadingTables] = useState(true);
+  const [loadingTables, setLoadingTables] = useState(false);
+  const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [mounted, setMounted] = useState(false);
+  
+  // Modal states
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [formData, setFormData] = useState({});
+  const [expandedRows, setExpandedRows] = useState({});
 
-  // Fetch all tables from database on mount
+  // Handle client-side mounting
   useEffect(() => {
-    fetchAllTables();
+    setMounted(true);
   }, []);
 
+  // Build tables list
   useEffect(() => {
-    if (table) fetchRows();
-    // eslint-disable-next-line
-  }, [table]);
+    if (!mounted) return;
+    const uniqueTables = SCHEMA.map(s => s.table);
+    const combinedTables = [...new Set([...uniqueTables, ...allTablesFromDB])];
+    setTables(combinedTables.sort());
+    if (!selectedTable && combinedTables.length > 0) {
+      setSelectedTable(combinedTables[0]);
+    }
+  }, [allTablesFromDB, selectedTable, mounted]);
 
-  async function fetchAllTables() {
+  // Fetch all tables from database
+  const fetchAllTables = async () => {
     setLoadingTables(true);
+    setError(null);
     try {
-      const resp = await fetch('/api/tables');
-      const data = await resp.json();
-      
-      if (data.tables && data.tables.length > 0) {
-        setAllTablesFromDB(data.tables);
-        setTables(data.tables);
-        if (!table && data.tables.length > 0) {
-          setTable(data.tables[0]);
-        }
-      } else {
-        // Fallback to hardcoded schema if API fails
-        const fallbackTables = SCHEMA.map(s => s.table);
-        setTables(fallbackTables);
-        setAllTablesFromDB([]);
-        if (!table && fallbackTables.length > 0) {
-          setTable(fallbackTables[0]);
-        }
-        if (data.error) {
-          console.warn('Could not fetch tables from database:', data.error);
-        }
+      const res = await fetch('/api/tables');
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Failed to fetch tables');
       }
+      const data = await res.json();
+      setAllTablesFromDB(data.tables || []);
     } catch (e) {
       console.error('Error fetching tables:', e);
-      // Fallback to hardcoded schema
-      const fallbackTables = SCHEMA.map(s => s.table);
-      setTables(fallbackTables);
-      setAllTablesFromDB([]);
-      if (!table && fallbackTables.length > 0) {
-        setTable(fallbackTables[0]);
-      }
     } finally {
       setLoadingTables(false);
     }
-  }
+  };
 
-  function initFormFromCols() {
-    const cols = getTableSchema(table);
-    const obj = {};
-    cols.forEach(c => {
-      obj[c.column] = c.column === 'id' ? '' : defaultValueForType(c);
-    });
-    setFormData(obj);
-  }
+  // Initial fetch
+  useEffect(() => {
+    if (mounted) {
+      fetchAllTables();
+    }
+  }, [mounted]);
 
-  async function fetchRows() {
+  // Fetch records when table changes
+  useEffect(() => {
+    if (selectedTable && mounted) {
+      fetchRecords();
+    }
+  }, [selectedTable, mounted]);
+
+  // Fetch records
+  const fetchRecords = async () => {
+    if (!selectedTable) return;
     setLoading(true);
+    setError(null);
     try {
-      const resp = await fetch(`/api/${encodeURIComponent(table)}?limit=200`);
-      const j = await resp.json();
-      setRows(j.data || []);
+      const res = await fetch(`/api/${selectedTable}`);
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Failed to fetch records');
+      }
+      const json = await res.json();
+      // API returns { data: [...] }, so extract the array
+      const recordsData = Array.isArray(json) ? json : (json.data || []);
+      setRecords(recordsData);
     } catch (e) {
-      alert('Fetch rows failed: ' + e.message);
+      setError(e.message);
+      setRecords([]);
     } finally {
       setLoading(false);
     }
-  }
+  };
 
-  function startCreate() {
-    initFormFromCols();
-    setEditing('create');
-  }
-
-  function startEdit(row) {
-    setFormData({ ...row });
-    setEditing('edit');
-  }
-
-  async function handleCreate() {
-    const cols = getTableSchema(table);
-    const hasId = cols.some(c => c.column === 'id');
-    const payload = { ...formData };
-    if (hasId && !payload.id) {
-      if (typeof crypto !== 'undefined' && crypto.randomUUID) payload.id = crypto.randomUUID();
+  // Get columns for current table
+  const getColumns = () => {
+    const schemaEntry = SCHEMA.find(s => s.table === selectedTable);
+    if (schemaEntry) {
+      return schemaEntry.columns;
     }
-    const resp = await fetch(`/api/${encodeURIComponent(table)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const j = await resp.json();
-    if (resp.ok) {
-      fetchRows();
-      setEditing(null);
-    } else {
-      alert('Create failed: ' + JSON.stringify(j));
+    if (records.length > 0) {
+      return Object.keys(records[0]).map(key => ({
+        column: key,
+        type: typeof records[0][key],
+        nullable: 'YES'
+      }));
     }
-  }
+    return [];
+  };
 
-  async function handleUpdate() {
-    const resp = await fetch(`/api/${encodeURIComponent(table)}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
+  // Filter tables based on search
+  const filteredTables = useMemo(() => {
+    if (!searchTerm) return tables;
+    return tables.filter(t => 
+      t.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [tables, searchTerm]);
+
+  // Handle create new
+  const handleCreate = () => {
+    const columns = getColumns();
+    const initialData = {};
+    columns.forEach(col => {
+      if (col.column !== 'id' && col.column !== 'created_at' && col.column !== 'updated_at') {
+        initialData[col.column] = '';
+      }
     });
-    const j = await resp.json();
-    if (resp.ok) {
-      fetchRows();
-      setEditing(null);
-    } else {
-      alert('Update failed: ' + JSON.stringify(j));
-    }
-  }
+    setFormData(initialData);
+    setEditing(null);
+    setIsModalOpen(true);
+  };
 
-  async function handleDelete(id) {
-    if (!confirm('Delete row with id = ' + id + '?')) return;
-    const resp = await fetch(`/api/${encodeURIComponent(table)}?id=${encodeURIComponent(id)}`, {
-      method: 'DELETE'
-    });
-    const j = await resp.json();
-    if (resp.ok) fetchRows();
-    else alert('Delete failed: ' + JSON.stringify(j));
-  }
+  // Handle edit
+  const handleEdit = (record) => {
+    setFormData({ ...record });
+    setEditing(record);
+    setIsModalOpen(true);
+  };
 
-  function renderInput(col) {
-    const name = col.column;
-    const t = col.type.toLowerCase();
-    const value = formData[name] ?? '';
+  // Handle delete
+  const handleDelete = async (record) => {
+    if (!confirm('Are you sure you want to delete this record?')) return;
     
-    const inputStyle = {
-      width: '100%',
-      padding: '10px 12px',
-      backgroundColor: 'rgba(255, 255, 255, 0.08)',
-      border: '1px solid rgba(255, 255, 255, 0.2)',
-      borderRadius: 8,
-      color: '#ffffff',
-      fontSize: 14,
-      outline: 'none',
-      transition: 'all 0.3s'
-    };
-    
-    if (t.includes('boolean')) {
-      return (
-        <input
-          type="checkbox"
-          checked={!!value}
-          onChange={e => setFormData({ ...formData, [name]: e.target.checked })}
-          style={{
-            width: 20,
-            height: 20,
-            cursor: 'pointer',
-            accentColor: '#ff9a56'
-          }}
-        />
-      );
-    } else if (t.includes('int') || t.includes('numeric')) {
-      return (
-        <input 
-          type="number" 
-          value={value} 
-          onChange={e => setFormData({ ...formData, [name]: e.target.value ? parseInt(e.target.value) : '' })}
-          style={inputStyle}
-        />
-      );
-    } else if (t.includes('timestamp') || t.includes('date')) {
-      return (
-        <input 
-          type="datetime-local" 
-          value={value ? value.substring(0, 16) : ''} 
-          onChange={e => setFormData({ ...formData, [name]: e.target.value })}
-          style={inputStyle}
-        />
-      );
-    } else if (t.includes('text') && !t.includes('character')) {
-      return (
-        <textarea
-          value={value}
-          onChange={e => setFormData({ ...formData, [name]: e.target.value })}
-          style={{
-            ...inputStyle,
-            minHeight: 80,
-            resize: 'vertical',
-            fontFamily: 'inherit'
-          }}
-        />
-      );
-    } else {
-      return (
-        <input 
-          type="text" 
-          value={value} 
-          onChange={e => setFormData({ ...formData, [name]: e.target.value })}
-          style={inputStyle}
-        />
-      );
+    try {
+      const res = await fetch(`/api/${selectedTable}?id=${record.id}`, {
+        method: 'DELETE'
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Failed to delete');
+      }
+      await fetchRecords();
+    } catch (e) {
+      setError(e.message);
     }
-  }
+  };
 
-  const cols = getTableSchema(table);
+  // Handle save (create or update)
+  const handleSave = async () => {
+    try {
+      const method = editing ? 'PUT' : 'POST';
+      const res = await fetch(`/api/${selectedTable}`, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Failed to save');
+      }
+      setIsModalOpen(false);
+      setEditing(null);
+      setFormData({});
+      await fetchRecords();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
 
-  return (
-    <div style={{ 
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 25%, #4a2c6d 50%, #2d1b4e 75%, #1a0b2e 100%)',
-      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-      color: '#ffffff',
-      padding: 0,
-      margin: 0
-    }}>
-      {/* Header */}
-      <div style={{ 
-        padding: '20px 40px',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        backgroundColor: 'rgba(26, 11, 46, 0.5)',
-        backdropFilter: 'blur(10px)'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 15 }}>
-          <h1 style={{ 
-            margin: 0,
-            fontSize: 28,
-            fontWeight: 600,
-            letterSpacing: '0.5px',
-            background: 'linear-gradient(135deg, #ff9a56 0%, #ff6b9d 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}>ATCON</h1>
-          <span style={{ fontSize: 14, color: '#a0a0a0' }}>CMS Dashboard</span>
-        </div>
-        <div style={{ fontSize: 14, color: '#a0a0a0' }}>
-          {tables.length} tables available
+  // Toggle row expansion
+  const toggleRowExpansion = (id) => {
+    setExpandedRows(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+
+  // Get display value for table cell
+  const getDisplayValue = (value) => {
+    if (value === null || value === undefined) return '-';
+    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+    if (typeof value === 'object') return JSON.stringify(value);
+    const str = String(value);
+    if (str.length > 50) return str.substring(0, 50) + '...';
+    return str;
+  };
+
+  const columns = getColumns();
+  const displayColumns = columns.slice(0, 4);
+
+  // Show loading state during SSR/hydration
+  if (!mounted) {
+    return (
+      <div className="flex h-screen bg-[#030216] items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-10 h-10 border-2 border-[#FE7710] border-t-transparent rounded-full animate-spin" />
+          <p className="text-white/60 text-sm">Loading CMS...</p>
         </div>
       </div>
+    );
+  }
 
-      {/* Main Content */}
-      <div style={{ padding: '30px 40px' }}>
-        {loadingTables ? (
-          <div style={{ 
-            padding: 20,
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            borderRadius: 12,
-            textAlign: 'center'
-          }}>
-            <p style={{ margin: 0, color: '#a0a0a0' }}>Loading tables...</p>
+  return (
+    <div className="flex h-screen bg-[#030216]">
+      {/* Main Navigation Sidebar */}
+      <div className="w-16 bg-[#030216] border-r border-white/5 flex flex-col items-center py-4 gap-2">
+        {/* Logo */}
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FE7710] to-[#ff9a4d] flex items-center justify-center mb-4">
+          <span className="text-white font-bold text-lg">N</span>
+        </div>
+        
+        {/* Nav Items */}
+        <button className="w-10 h-10 rounded-xl bg-white/5 text-[#FE7710] flex items-center justify-center hover:bg-white/10 transition-colors">
+          <LayoutDashboard className="w-5 h-5" />
+        </button>
+        <button className="w-10 h-10 rounded-xl text-white/40 flex items-center justify-center hover:bg-white/5 hover:text-white/60 transition-colors">
+          <Database className="w-5 h-5" />
+        </button>
+        <button className="w-10 h-10 rounded-xl text-white/40 flex items-center justify-center hover:bg-white/5 hover:text-white/60 transition-colors">
+          <Users className="w-5 h-5" />
+        </button>
+        <button className="w-10 h-10 rounded-xl text-white/40 flex items-center justify-center hover:bg-white/5 hover:text-white/60 transition-colors">
+          <FileText className="w-5 h-5" />
+        </button>
+        
+        {/* Spacer */}
+        <div className="flex-1" />
+        
+        {/* Settings */}
+        <button className="w-10 h-10 rounded-xl text-white/40 flex items-center justify-center hover:bg-white/5 hover:text-white/60 transition-colors">
+          <Settings className="w-5 h-5" />
+        </button>
+      </div>
+
+      {/* Pages/Tables Sidebar */}
+      <div className="w-64 bg-[#0a0820] border-r border-white/5 flex flex-col">
+        {/* Search */}
+        <div className="p-4 border-b border-white/5">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+            <input
+              type="text"
+              placeholder="Search tables..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#FE7710] focus:ring-1 focus:ring-[#FE7710] transition-colors"
+            />
           </div>
-        ) : (
-          <>
-            {/* Info Banner */}
-            <div style={{ 
-              marginBottom: 20,
-              padding: '15px 20px',
-              backgroundColor: 'rgba(255, 154, 86, 0.1)',
-              border: '1px solid rgba(255, 154, 86, 0.3)',
-              borderRadius: 12,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10
-            }}>
-              <span style={{ fontSize: 20 }}>📊</span>
-              <div style={{ flex: 1 }}>
-                <p style={{ margin: 0, fontSize: 14, fontWeight: 500 }}>
-                  <strong>{tables.length} tables</strong> {allTablesFromDB.length > 0 ? 'loaded from database' : 'using hardcoded schema'}
-                </p>
-                {allTablesFromDB.length === 0 && (
-                  <p style={{ margin: '5px 0 0 0', fontSize: 12, color: '#ff9a56' }}>
-                    💡 Create the SQL function in Supabase to fetch all tables dynamically
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Controls */}
-            <div style={{ 
-              marginBottom: 25,
-              padding: '20px',
-              backgroundColor: 'rgba(255, 255, 255, 0.05)',
-              borderRadius: 12,
-              border: '1px solid rgba(255, 255, 255, 0.1)'
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 15, flexWrap: 'wrap' }}>
-                <label style={{ color: '#e0e0e0', fontSize: 14, fontWeight: 500 }}>Select table:</label>
-                <select 
-                  value={table} 
-                  onChange={e => { setTable(e.target.value); setEditing(null); }}
-                  style={{ 
-                    padding: '10px 15px',
-                    minWidth: 300,
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    borderRadius: 8,
-                    color: '#ffffff',
-                    fontSize: 14,
-                    cursor: 'pointer',
-                    outline: 'none'
-                  }}
-                >
-                  {tables.map(t => <option key={t} value={t} style={{ backgroundColor: '#2d1b4e' }}>{t}</option>)}
-                </select>
-                
-                <button 
-                  onClick={fetchRows}
-                  style={{ 
-                    padding: '10px 20px',
-                    backgroundColor: 'rgba(255, 154, 86, 0.2)',
-                    border: '1px solid #ff9a56',
-                    borderRadius: 8,
-                    color: '#ff9a56',
-                    fontSize: 14,
-                    fontWeight: 500,
-                    cursor: 'pointer',
-                    transition: 'all 0.3s'
-                  }}
-                  onMouseOver={e => e.target.style.backgroundColor = 'rgba(255, 154, 86, 0.3)'}
-                  onMouseOut={e => e.target.style.backgroundColor = 'rgba(255, 154, 86, 0.2)'}
-                >
-                  🔄 Refresh
-                </button>
-                
-                <button 
-                  onClick={startCreate}
-                  style={{ 
-                    padding: '10px 20px',
-                    background: 'linear-gradient(135deg, #ff9a56 0%, #ff6b9d 100%)',
-                    border: 'none',
-                    borderRadius: 8,
-                    color: '#ffffff',
-                    fontSize: 14,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    transition: 'all 0.3s',
-                    boxShadow: '0 4px 15px rgba(255, 154, 86, 0.3)'
-                  }}
-                  onMouseOver={e => e.target.style.transform = 'translateY(-2px)'}
-                  onMouseOut={e => e.target.style.transform = 'translateY(0)'}
-                >
-                  ➕ Create New Row
-                </button>
-                
-                <button 
-                  onClick={fetchAllTables}
-                  style={{ 
-                    padding: '10px 20px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    borderRadius: 8,
-                    color: '#e0e0e0',
-                    fontSize: 14,
-                    fontWeight: 500,
-                    cursor: 'pointer',
-                    transition: 'all 0.3s'
-                  }}
-                  onMouseOver={e => e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.15)'}
-                  onMouseOut={e => e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
-                >
-                  🔁 Reload Tables
-                </button>
-              </div>
-            </div>
-          </>
-        )}
-
-        {/* Data Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: editing ? '1fr 450px' : '1fr', gap: 25, alignItems: 'flex-start' }}>
-          {/* Rows Table */}
-          <div style={{ minWidth: 0 }}>
-            <h3 style={{ 
-              margin: '0 0 15px 0',
-              fontSize: 20,
-              fontWeight: 600,
-              color: '#ffffff'
-            }}>
-              Rows ({rows.length})
-            </h3>
-            {loading ? (
-              <div style={{ 
-                padding: 40,
-                textAlign: 'center',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                borderRadius: 12,
-                color: '#a0a0a0'
-              }}>Loading…</div>
-            ) : (
-              <div style={{ 
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                borderRadius: 12,
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                overflow: 'hidden'
-              }}>
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ 
-                    borderCollapse: 'collapse',
-                    width: '100%',
-                    minWidth: 600
-                  }}>
-                    <thead>
-                      <tr style={{ backgroundColor: 'rgba(255, 154, 86, 0.1)' }}>
-                        {cols.slice(0, 6).map(c => (
-                          <th key={c.column} style={{ 
-                            padding: '12px 15px',
-                            textAlign: 'left',
-                            fontSize: 13,
-                            fontWeight: 600,
-                            color: '#ff9a56',
-                            borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
-                          }}>
-                            {c.column}
-                          </th>
-                        ))}
-                        <th style={{ 
-                          padding: '12px 15px',
-                          textAlign: 'left',
-                          fontSize: 13,
-                          fontWeight: 600,
-                          color: '#ff9a56',
-                          borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
-                        }}>
-                          actions
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((r, idx) => (
-                        <tr key={idx} style={{ 
-                          borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-                          transition: 'background-color 0.2s'
-                        }}
-                        onMouseOver={e => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.03)'}
-                        onMouseOut={e => e.currentTarget.style.backgroundColor = 'transparent'}
-                        >
-                          {cols.slice(0, 6).map(c => (
-                            <td key={c.column + idx} style={{ 
-                              padding: '12px 15px',
-                              fontSize: 13,
-                              color: '#e0e0e0',
-                              maxWidth: 200,
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                              whiteSpace: 'nowrap'
-                            }}>
-                              {String(r[c.column] ?? '')}
-                            </td>
-                          ))}
-                          <td style={{ padding: '12px 15px' }}>
-                            <button 
-                              onClick={() => startEdit(r)}
-                              style={{ 
-                                padding: '6px 12px',
-                                backgroundColor: 'rgba(255, 154, 86, 0.2)',
-                                border: '1px solid #ff9a56',
-                                borderRadius: 6,
-                                color: '#ff9a56',
-                                fontSize: 12,
-                                fontWeight: 500,
-                                cursor: 'pointer',
-                                marginRight: 8
-                              }}
-                            >
-                              Edit
-                            </button>
-                            {r.id ? (
-                              <button 
-                                onClick={() => handleDelete(r.id)}
-                                style={{ 
-                                  padding: '6px 12px',
-                                  backgroundColor: 'rgba(255, 107, 157, 0.2)',
-                                  border: '1px solid #ff6b9d',
-                                  borderRadius: 6,
-                                  color: '#ff6b9d',
-                                  fontSize: 12,
-                                  fontWeight: 500,
-                                  cursor: 'pointer'
-                                }}
-                              >
-                                Delete
-                              </button>
-                            ) : null}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Editor Panel */}
-          {(editing === 'create' || editing === 'edit') && (
-            <div style={{ 
-              position: 'sticky',
-              top: 20,
-              maxHeight: 'calc(100vh - 100px)',
-              overflowY: 'auto'
-            }}>
-              <h3 style={{ 
-                margin: '0 0 15px 0',
-                fontSize: 20,
-                fontWeight: 600,
-                color: '#ffffff'
-              }}>
-                {editing === 'create' ? '➕ Create New Row' : '✏️ Edit Row'}
-              </h3>
-              
-              <div style={{ 
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                borderRadius: 12,
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                padding: 20
-              }}>
-                <div style={{ display: 'grid', gap: 15 }}>
-                  {cols.map(c => (
-                    <div key={c.column} style={{ display: 'flex', flexDirection: 'column' }}>
-                      <label style={{ 
-                        fontSize: 13,
-                        fontWeight: 500,
-                        color: '#e0e0e0',
-                        marginBottom: 6
-                      }}>
-                        {c.column} <span style={{ color: '#a0a0a0', fontSize: 11 }}>({c.type})</span>
-                      </label>
-                      <div style={{ position: 'relative' }}>
-                        {renderInput(c)}
-                      </div>
-                    </div>
-                  ))}
-                  <div style={{ 
-                    display: 'flex',
-                    gap: 10,
-                    marginTop: 10,
-                    position: 'sticky',
-                    bottom: 0,
-                    backgroundColor: 'rgba(26, 11, 46, 0.95)',
-                    padding: '15px 0 0 0',
-                    marginLeft: -20,
-                    marginRight: -20,
-                    paddingLeft: 20,
-                    paddingRight: 20,
-                    borderTop: '1px solid rgba(255, 255, 255, 0.1)'
-                  }}>
-                    {editing === 'create' ? (
-                      <button 
-                        onClick={handleCreate}
-                        style={{ 
-                          flex: 1,
-                          padding: '12px',
-                          background: 'linear-gradient(135deg, #ff9a56 0%, #ff6b9d 100%)',
-                          border: 'none',
-                          borderRadius: 8,
-                          color: '#ffffff',
-                          fontSize: 14,
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          transition: 'all 0.3s',
-                          boxShadow: '0 4px 15px rgba(255, 154, 86, 0.3)'
-                        }}
-                      >
-                        Create
-                      </button>
-                    ) : (
-                      <button 
-                        onClick={handleUpdate}
-                        style={{ 
-                          flex: 1,
-                          padding: '12px',
-                          background: 'linear-gradient(135deg, #ff9a56 0%, #ff6b9d 100%)',
-                          border: 'none',
-                          borderRadius: 8,
-                          color: '#ffffff',
-                          fontSize: 14,
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                          transition: 'all 0.3s',
-                          boxShadow: '0 4px 15px rgba(255, 154, 86, 0.3)'
-                        }}
-                      >
-                        Update
-                      </button>
-                    )}
-                    <button 
-                      onClick={() => { setEditing(null); }}
-                      style={{ 
-                        flex: 1,
-                        padding: '12px',
-                        backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                        border: '1px solid rgba(255, 255, 255, 0.2)',
-                        borderRadius: 8,
-                        color: '#e0e0e0',
-                        fontSize: 14,
-                        fontWeight: 500,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              </div>
+        </div>
+        
+        {/* Tables Header */}
+        <div className="px-4 py-3 flex items-center justify-between">
+          <span className="text-xs font-medium text-white/40 uppercase tracking-wider">Tables</span>
+          <button 
+            onClick={fetchAllTables}
+            disabled={loadingTables}
+            className="p-1 text-white/40 hover:text-white/60 rounded transition-colors"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${loadingTables ? 'animate-spin' : ''}`} />
+          </button>
+        </div>
+        
+        {/* Tables List */}
+        <div className="flex-1 overflow-auto px-2 pb-4">
+          {filteredTables.map((table) => (
+            <button
+              key={table}
+              onClick={() => setSelectedTable(table)}
+              className={`w-full text-left px-3 py-2.5 rounded-lg text-sm mb-1 transition-colors flex items-center gap-2 ${
+                selectedTable === table
+                  ? 'bg-[#FE7710]/10 text-[#FE7710] border border-[#FE7710]/20'
+                  : 'text-white/60 hover:bg-white/5 hover:text-white/80 border border-transparent'
+              }`}
+            >
+              <Database className="w-4 h-4 flex-shrink-0 opacity-60" />
+              <span className="truncate">{table}</span>
+            </button>
+          ))}
+          
+          {filteredTables.length === 0 && (
+            <div className="text-center py-8 text-white/40 text-sm">
+              No tables found
             </div>
           )}
         </div>
+      </div>
 
-        <div style={{ 
-          marginTop: 30,
-          paddingTop: 30,
-          borderTop: '1px solid rgba(255, 255, 255, 0.1)'
-        }} />
-        
-        {allTablesFromDB.length === 0 && (
-          <div style={{ 
-            marginTop: 20,
-            padding: 20,
-            backgroundColor: 'rgba(255, 193, 7, 0.1)',
-            border: '1px solid rgba(255, 193, 7, 0.3)',
-            borderRadius: 12
-          }}>
-            <h3 style={{ 
-              margin: '0 0 15px 0',
-              fontSize: 18,
-              fontWeight: 600,
-              color: '#ffc107'
-            }}>
-              📝 Setup Instructions: Fetch All Tables from Database
-            </h3>
-            <p style={{ margin: '0 0 15px 0', color: '#e0e0e0', fontSize: 14 }}>
-              Currently showing only {tables.length} hardcoded tables. To fetch all tables dynamically:
-            </p>
-            <ol style={{ color: '#e0e0e0', fontSize: 14, lineHeight: 1.8 }}>
-              <li>Go to your Supabase Dashboard → SQL Editor</li>
-              <li>Run this SQL command:</li>
-            </ol>
-            <pre style={{ 
-              backgroundColor: 'rgba(0, 0, 0, 0.3)',
-              padding: 15,
-              borderRadius: 8,
-              overflow: 'auto',
-              fontSize: 12,
-              color: '#a0ffa0',
-              border: '1px solid rgba(255, 255, 255, 0.1)'
-            }}>
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        {/* Header */}
+        <header className="h-16 bg-[#0a0820] border-b border-white/5 flex items-center justify-between px-6">
+          <div>
+            <h1 className="text-lg font-semibold text-white">
+              {selectedTable || 'Select a Table'}
+            </h1>
+            <p className="text-xs text-white/40">{records.length} records</p>
+          </div>
+          
+          {selectedTable && (
+            <div className="flex items-center gap-3">
+              <button
+                onClick={fetchRecords}
+                disabled={loading}
+                className="h-9 px-3 text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors flex items-center gap-2"
+              >
+                <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+              </button>
+              <button
+                onClick={handleCreate}
+                className="h-9 px-4 bg-[#FE7710] text-white rounded-lg hover:bg-[#e56a0d] transition-colors flex items-center gap-2 text-sm font-medium"
+              >
+                <Plus className="w-4 h-4" />
+                Add Record
+              </button>
+            </div>
+          )}
+        </header>
+
+        {/* Content */}
+        <div className="flex-1 overflow-auto p-6">
+          {error && (
+            <div className="mb-4 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400">
+              <p className="text-sm">{error}</p>
+              <button 
+                onClick={() => setError(null)}
+                className="text-xs text-red-300 hover:text-red-200 mt-1"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          {!selectedTable ? (
+            <div className="flex flex-col items-center justify-center h-64 text-center">
+              <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-4">
+                <Database className="w-8 h-8 text-white/40" />
+              </div>
+              <h3 className="text-lg font-medium text-white mb-2">No Table Selected</h3>
+              <p className="text-sm text-white/40">Select a table from the sidebar to view and manage records</p>
+            </div>
+          ) : loading ? (
+            <div className="flex items-center justify-center h-64">
+              <div className="w-10 h-10 border-2 border-[#FE7710] border-t-transparent rounded-full animate-spin" />
+            </div>
+          ) : records.length === 0 ? (
+            <div className="flex flex-col items-center justify-center h-64 text-center">
+              <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-4">
+                <Database className="w-8 h-8 text-white/40" />
+              </div>
+              <h3 className="text-lg font-medium text-white mb-2">No Records Found</h3>
+              <p className="text-sm text-white/40 mb-4">The {selectedTable} table is empty</p>
+              <button
+                onClick={handleCreate}
+                className="h-10 px-5 bg-[#FE7710] text-white rounded-lg hover:bg-[#e56a0d] transition-colors flex items-center gap-2 text-sm font-medium"
+              >
+                <Plus className="w-4 h-4" />
+                Add First Record
+              </button>
+            </div>
+          ) : (
+            <div className="bg-[#0d0b24] rounded-xl border border-white/10 overflow-hidden">
+              {/* Table Header */}
+              <div 
+                className="grid gap-4 p-4 bg-[#0a0820] border-b border-white/10 font-medium text-sm text-white/40"
+                style={{ gridTemplateColumns: `40px repeat(${displayColumns.length}, 1fr) 100px` }}
+              >
+                <div></div>
+                {displayColumns.map(col => (
+                  <div key={col.column} className="truncate">
+                    {col.column}
+                  </div>
+                ))}
+                <div className="text-right">Actions</div>
+              </div>
+
+              {/* Table Body */}
+              <div className="divide-y divide-white/5">
+                {records.map((record, idx) => (
+                  <div key={record.id || idx}>
+                    {/* Row */}
+                    <div 
+                      className="grid gap-4 p-4 hover:bg-white/5 transition-colors cursor-pointer text-sm"
+                      style={{ gridTemplateColumns: `40px repeat(${displayColumns.length}, 1fr) 100px` }}
+                      onClick={() => toggleRowExpansion(record.id || idx)}
+                    >
+                      <div className="flex items-center justify-center text-white/40">
+                        {expandedRows[record.id || idx] ? (
+                          <ChevronDown className="w-4 h-4" />
+                        ) : (
+                          <ChevronRight className="w-4 h-4" />
+                        )}
+                      </div>
+                      {displayColumns.map(col => (
+                        <div key={col.column} className="truncate text-white/70">
+                          {col.column === 'is_active' ? (
+                            <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
+                              record[col.column] 
+                                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' 
+                                : 'bg-white/5 text-white/50 border border-white/10'
+                            }`}>
+                              {record[col.column] ? 'Active' : 'Inactive'}
+                            </span>
+                          ) : (
+                            getDisplayValue(record[col.column])
+                          )}
+                        </div>
+                      ))}
+                      <div className="flex items-center justify-end gap-2" onClick={e => e.stopPropagation()}>
+                        <button
+                          onClick={() => handleEdit(record)}
+                          className="p-1.5 text-white/40 hover:text-[#FE7710] hover:bg-[#FE7710]/10 rounded-lg transition-colors"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(record)}
+                          className="p-1.5 text-white/40 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Expanded Details */}
+                    {expandedRows[record.id || idx] && (
+                      <div className="px-4 pb-4 pt-0 bg-[#030216]/50 border-t border-white/5">
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 rounded-lg bg-[#0a0820]/50">
+                          {columns.map(col => (
+                            <div key={col.column}>
+                              <p className="text-xs text-white/40 mb-1">{col.column}</p>
+                              <p className="text-sm text-white/70 break-all">
+                                {getDisplayValue(record[col.column])}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Setup Instructions for new users */}
+          {allTablesFromDB.length === 0 && (
+            <div className="mt-6 p-6 bg-[#FE7710]/5 border border-[#FE7710]/20 rounded-xl">
+              <h3 className="text-lg font-semibold text-[#FE7710] mb-3 flex items-center gap-2">
+                <Database className="w-5 h-5" />
+                Setup Instructions
+              </h3>
+              <p className="text-white/60 text-sm mb-4">
+                Currently showing only {tables.length} hardcoded tables. To fetch all tables dynamically, run this SQL in your Supabase Dashboard:
+              </p>
+              <pre className="bg-[#030216] p-4 rounded-lg overflow-auto text-xs text-green-400 border border-white/10">
 {`CREATE OR REPLACE FUNCTION get_all_table_names()
 RETURNS TABLE(table_name text) 
 LANGUAGE sql
@@ -1225,27 +628,126 @@ AS $$
 $$;
 
 GRANT EXECUTE ON FUNCTION get_all_table_names() TO service_role;`}
-            </pre>
-            <ol start="3" style={{ color: '#e0e0e0', fontSize: 14, lineHeight: 1.8 }}>
-              <li>Click the "Reload Tables" button above</li>
-              <li>All tables will appear in the dropdown!</li>
-            </ol>
-          </div>
-        )}
-        
-        <div style={{ 
-          marginTop: 30,
-          padding: 20,
-          textAlign: 'center',
-          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-          color: '#a0a0a0',
-          fontSize: 13
-        }}>
-          <p style={{ margin: 0 }}>
-            🔐 <strong>Security Note:</strong> This is an admin UI. Use server API keys carefully and add authentication before exposing publicly.
-          </p>
+              </pre>
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Create/Edit Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => {
+              setIsModalOpen(false);
+              setEditing(null);
+              setFormData({});
+            }}
+          />
+          
+          {/* Modal */}
+          <div className="relative bg-[#0d0b24] border border-white/10 rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[85vh] flex flex-col">
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-white/10">
+              <h2 className="text-lg font-semibold text-white">
+                {editing ? 'Edit Record' : 'Create New Record'}
+              </h2>
+              <button
+                onClick={() => {
+                  setIsModalOpen(false);
+                  setEditing(null);
+                  setFormData({});
+                }}
+                className="p-2 text-white/40 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            
+            {/* Body */}
+            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {columns
+                .filter(col => col.column !== 'id' && col.column !== 'created_at' && col.column !== 'updated_at')
+                .map(col => (
+                  <div key={col.column}>
+                    <label className="block text-sm font-medium text-white/60 mb-2">
+                      {col.column}
+                      {col.nullable === 'NO' && <span className="text-[#FE7710] ml-1">*</span>}
+                    </label>
+                    {col.type === 'boolean' ? (
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                            formData[col.column] === true
+                              ? 'bg-[#FE7710] text-white'
+                              : 'bg-white/5 text-white/60 hover:bg-white/10'
+                          }`}
+                          onClick={() => setFormData({ ...formData, [col.column]: true })}
+                        >
+                          Yes
+                        </button>
+                        <button
+                          type="button"
+                          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                            formData[col.column] === false
+                              ? 'bg-[#FE7710] text-white'
+                              : 'bg-white/5 text-white/60 hover:bg-white/10'
+                          }`}
+                          onClick={() => setFormData({ ...formData, [col.column]: false })}
+                        >
+                          No
+                        </button>
+                      </div>
+                    ) : col.type?.includes('text') || col.column.includes('description') || col.column.includes('content') ? (
+                      <textarea
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-[#FE7710] focus:ring-1 focus:ring-[#FE7710] resize-none"
+                        rows={3}
+                        value={formData[col.column] || ''}
+                        onChange={(e) => setFormData({ ...formData, [col.column]: e.target.value })}
+                        placeholder={`Enter ${col.column}...`}
+                      />
+                    ) : (
+                      <input
+                        type={col.type?.includes('integer') ? 'number' : 'text'}
+                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-[#FE7710] focus:ring-1 focus:ring-[#FE7710]"
+                        value={formData[col.column] || ''}
+                        onChange={(e) => setFormData({ ...formData, [col.column]: e.target.value })}
+                        placeholder={`Enter ${col.column}...`}
+                      />
+                    )}
+                    <p className="text-xs text-white/40 mt-1">
+                      Type: {col.type}
+                    </p>
+                  </div>
+                ))}
+            </div>
+            
+            {/* Footer */}
+            <div className="flex items-center justify-end gap-3 p-6 border-t border-white/10">
+              <button
+                onClick={() => {
+                  setIsModalOpen(false);
+                  setEditing(null);
+                  setFormData({});
+                }}
+                className="h-10 px-4 text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors text-sm font-medium"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleSave}
+                className="h-10 px-5 bg-[#FE7710] text-white rounded-lg hover:bg-[#e56a0d] transition-colors flex items-center gap-2 text-sm font-medium"
+              >
+                <Save className="w-4 h-4" />
+                {editing ? 'Update' : 'Create'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,15 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  env: {
-    DB_USER: process.env.DB_USER,
-    DB_HOST: process.env.DB_HOST,
-    DB_NAME: process.env.DB_NAME,
-    DB_PASSWORD: process.env.DB_PASSWORD,
-    DB_PORT: process.env.DB_PORT,
-    DB_SSL: process.env.DB_SSL,
-  },
+  // Note: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are automatically
+  // loaded from .env by Next.js for server-side API routes.
+  // NEXT_PUBLIC_* variables are exposed to the client automatically.
 }
 
 module.exports = nextConfig
